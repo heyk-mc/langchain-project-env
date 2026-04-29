@@ -1,0 +1,79 @@
+LangChain 核心知识点（极简 + 实用版）
+我给你整理最核心、面试 / 开发必掌握的 LangChain 知识点，不啰嗦、直接能用。
+1. 核心定位
+LangChain = 大模型应用开发框架作用：把 LLM（GPT/DeepSeek/ 通义千问等）和外部工具、数据库、记忆、文档等串起来，做成可落地的 AI 应用。
+一句话：让大模型会思考、会调用工具、会记东西、会查资料。
+2. 五大核心模块（必背）
+① Model I/O（模型输入输出）
+负责和大模型交互
+包含：LLM 调用、Prompt 模板、输出解析（OutputParser）
+最常用：ChatPromptTemplate、StrOutputParser
+② Retrieval（检索）
+RAG 核心：从文档里查知识给模型
+包含：文档加载、切分、向量化、向量库、检索器
+关键词：Loader、TextSplitter、Embedding、VectorStore、Retriever
+③ Agents（智能体）
+让模型自主思考 + 调用工具
+模型自己决定：查资料？算数学？调接口？发邮件？
+核心：Tool、AgentExecutor、create_tool_calling_agent
+④ Memory（记忆）
+让 AI 记住历史对话
+类型：
+简短记忆：ConversationBufferMemory
+精简记忆：ConversationSummaryMemory
+向量记忆：长期记忆
+⑤ Chains（链）
+把步骤串成流水线
+最简单：LLMChain
+最常用：RunnableLambda、RunnablePassthrough
+LCEL（LangChain Expression Language）：链式语法，流式输出
+3. 最核心架构：RAG（必学）
+RAG = 检索增强生成解决大模型：
+不知道最新知识
+不知道私有数据
+容易瞎编
+RAG 流程
+加载文档 → 2. 切分文本 → 3. 向量化 → 4. 存入向量库
+用户提问 → 6. 检索相似片段 → 7. 丢给模型 → 8. 生成回答
+4. 最核心架构：Agent（智能体）
+Agent 工作流
+用户提问 → 模型思考 → 调用工具 → 获取结果 → 继续思考 → 最终回答
+必备工具例子
+搜索工具
+计算器
+数据库查询
+代码执行
+自定义 API / 函数
+5. LCEL 语法（LangChain 新标准）
+python
+运行
+chain = prompt | model | parser
+管道符连接
+支持异步
+支持流式输出
+可观测性好
+6. 常用组件速查表
+表格
+组件	作用
+PromptTemplate	提示词模板
+ChatModel	对话模型
+Embeddings	文本转向量
+VectorStore	向量数据库
+Retriever	检索器
+Tool	工具
+Agent	智能体
+Memory	记忆
+Chain	执行链
+7. 必做的 3 个实战（学会 = 掌握 LangChain）
+简单对话机器人（Memory）
+RAG 文档问答（企业知识库）
+函数调用智能体（让 AI 调工具）
+8. 一句话总结 LangChain 核心思想
+把大模型变成一个能看、能查、能记、能调用工具的智能助理。
+总结
+RAG：查资料
+Agent：会思考、用工具
+Memory：记对话
+LCEL：链式开发
+Model I/O：和模型交互
+如果你需要，我可以马上给你：✅ 最简可运行的 LangChain 入门代码✅ RAG 完整代码✅ Agent 智能体代码
